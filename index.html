@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Elyza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS - The Aesthetic */
+        body {
+            margin: 0;
+            padding: 0;
+            /* Added a subtle radial glow to the background */
+            background: radial-gradient(circle at center, #fff0f5 0%, #ffd1dc 60%, #f8bbd0 100%);
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            color: #6B0F1A; 
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- NEW: SIDE DECORATIONS --- */
+        .side-decor {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 2rem;
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: none; /* So it doesn't block text selection */
+        }
+        .side-left { left: 10px; }
+        .side-right { right: 10px; }
+        
+        /* Adding a vertical gold line behind the side emojis */
+        .side-decor::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            bottom: 10%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, #D4AF37, transparent);
+            z-index: -1;
+        }
+        .side-left::before { left: 50%; }
+        .side-right::before { right: 50%; }
+
+        .top-decor {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            font-size: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0.8;
+            z-index: 2;
+        }
+        .crown { font-size: 3rem; color: #D4AF37; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+
+        /* --- NEW: THE ORNATE CARD --- */
+        .container {
+            background: rgba(255, 255, 255, 0.85); 
+            padding: 50px 30px;
+            border-radius: 15px;
+            /* Double border effect for an elegant frame */
+            border: 2px solid #D4AF37; 
+            outline: 1px solid #D4AF37;
+            outline-offset: -10px; /* Creates the inner frame */
+            box-shadow: 0 15px 35px rgba(107, 15, 26, 0.15), inset 0 0 30px rgba(212, 175, 55, 0.2);
+            max-width: 600px;
+            width: 85%;
+            backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- NEW: CORNER DOODLES --- */
+        .corner {
+            position: absolute;
+            font-size: 1.8rem;
+            color: #D4AF37;
+            opacity: 0.8;
+        }
+        .corner-tl { top: 5px; left: 5px; }
+        .corner-tr { top: 5px; right: 5px; }
+        .corner-bl { bottom: 5px; left: 5px; }
+        .corner-br { bottom: 5px; right: 5px; }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem); 
+            margin-bottom: 5px;
+            color: #800020; 
+            text-shadow: 1px 1px 3px rgba(212, 175, 55, 0.4);
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 1px;
+            color: #5D4037;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #B8860B; 
+            margin-top: 20px;
+            transition: opacity 1s ease-out; 
+        }
+
+        .countdown-timer div {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid #D4AF37;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .countdown-timer span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #6B0F1A;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .countdown-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #800020;
+            margin-top: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .ribbon-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: #D4AF37;
+        }
+        .ribbon-divider .line {
+            height: 1px;
+            width: 100px;
+            background: #D4AF37;
+            margin: 0 15px;
+        }
+        .flower { font-size: 1.5rem; }
+
+        .portrait-container {
+            margin: 20px auto;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #D4AF37;
+            box-shadow: 0 10px 20px rgba(107, 15, 26, 0.2);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff0f5;
+        }
+
+        .portrait-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .poem-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #800020;
+            margin-bottom: 15px;
+            margin-top: 20px;
+        }
+
+        .poem {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #800020;
+            padding: 0 10px;
+        }
+
+        .bottom-ribbon {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: #6B0F1A; 
+            height: 50px; /* slightly thinner */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 4px solid #D4AF37; 
+            z-index: 5;
+        }
+        .bottom-ribbon .bow {
+            font-size: 2.5rem;
+            transform: translateY(-20px); 
+        }
+
+        .hidden { display: none; }
+        
+        .fade-in {
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* For phones and small tablets */
+@media (max-width: 600px) {
+    .poem {
+        font-size: 1rem; 
+        line-height: 1.5;
+    }
+    .poem-title {
+        font-size: 1.8rem; 
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Side Decorations (Vines, Flowers, Butterflies) -->
+    <div class="side-decor side-left">
+        <span>🌸</span><span>🦋</span><span>🌿</span><span>✨</span><span>🌸</span><span>🦋</span>
+    </div>
+    <div class="side-decor side-right">
+        <span>🦋</span><span>🌸</span><span>✨</span><span>🌿</span><span>🦋</span><span>🌸</span>
+    </div>
+
+    <!-- Top Decorations -->
+    <div class="top-decor">
+        <span class="butterfly">🦋</span>
+        <span class="crown">👑</span>
+        <span class="butterfly">🦋</span>
+    </div>
+
+    <div class="container">
+        <!-- Corner Doodles -->
+        <span class="corner corner-tl">🎀</span>
+        <span class="corner corner-tr">🎀</span>
+        <span class="corner corner-bl">🌸</span>
+        <span class="corner corner-br">🌸</span>
+
+        <!-- The Countdown Section -->
+        <div id="countdown-section">
+            <h1 class="title">Happy 18th Birthday Elyza</h1>
+            <p class="subtitle">As you step into this new chapter, I wanted to build you a little countdown for your special day.</p>
+            
+            <div class="ribbon-divider">
+                <span class="line"></span>
+                <span class="flower">✨</span>
+                <span class="line"></span>
+            </div>
+
+            <div id="countdown" class="countdown-timer">
+                <!-- JS injects time -->
+            </div>
+            <p class="countdown-label" id="countdown-label">Days until Dec 11</p>
+        </div>
+
+        <!-- The Birthday Reveal Section -->
+        <div id="birthday-section" class="hidden">
+            <h1 class="title">Happy 18th Birthday Elyza</h1>
+            
+            <div class="portrait-container">
+                <img src="elyza.jpg" alt="Elyza">
+            </div>
+
+            <div class="ribbon-divider">
+                <span class="flower">🌸</span>
+                <span class="line"></span>
+                <span class="flower">🌸</span>
+            </div>
+
+            <div class="poem-container">
+                <h2 class="poem-title">The Flower Blooms and Points at North</h2>
+                <p class="poem">
+                    The world is a garden of paths to explore,<br>
+                    Roads that lead to an unbridled branching door.<br>
+                    On this day, the compass is placed in your hand,<br>
+                    To travel the seas, to conquer the land.<br><br>
+
+                    Like a sweet olive blooming in the summer air,<br>
+                    You've grown into someone with grace beyond compare.<br>
+                    May you find your own path, may you find your own way,<br>
+                    And cherish the moments you gather each day.<br><br>
+
+                    I built you that countdown, but time doesn't end,<br>
+                    For every chapter is a new friend.<br>
+                    Happy eighteenth birthday, may your future be vast,<br>
+                    A beautiful present, and a brilliant past.<br><br>
+
+                    <i>Happy Birthday Elyza, may you always find life to be as good as today.</i>
+                </p>
+            </div>
+            
+            <div class="ribbon-divider">
+                <span class="flower">🌸</span>
+                <span class="line"></span>
+                <span class="flower">🌸</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-ribbon">
+        <div class="bow">🎀</div>
+    </div>
+
+    <script>
+        const targetMonth = 11; // December
+        const targetDay = 11; 
+
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+
+            let targetDate = new Date(currentYear, targetMonth, targetDay, 0, 0, 0);
+            const isPastBirthday = now >= new Date(currentYear, targetMonth, targetDay + 1, 0, 0, 0);
+            const isBirthday = now >= new Date(currentYear, targetMonth, targetDay, 0, 0, 0) && !isPastBirthday;
+
+            if (isPastBirthday) {
+                targetDate = new Date(currentYear + 1, targetMonth, targetDay, 0, 0, 0);
+            }
+
+            const distance = targetDate.getTime() - now.getTime();
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML = `
+                <div>${days} <br><span>Days</span></div>
+                <div>${hours} <br><span>Hrs</span></div>
+                <div>${minutes} <br><span>Mins</span></div>
+                <div>${seconds} <br><span>Secs</span></div>
+            `;
+
+            const countdownSection = document.getElementById("countdown-section");
+            const birthdaySection = document.getElementById("birthday-section");
+
+            if (isBirthday) {
+                birthdaySection.classList.remove("hidden");
+                birthdaySection.classList.add("fade-in");
+                countdownSection.classList.add("hidden"); 
+            } else if (isPastBirthday) {
+                birthdaySection.classList.add("hidden");
+                birthdaySection.classList.remove("fade-in");
+                countdownSection.classList.remove("hidden");
+                document.getElementById("countdown-label").innerText = "Days until Dec 11 (Next Year)";
+            } else {
+                countdownSection.classList.remove("hidden");
+                document.getElementById("countdown-label").innerText = "Days until Dec 11";
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
